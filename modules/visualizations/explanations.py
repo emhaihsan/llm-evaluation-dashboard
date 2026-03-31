@@ -6,7 +6,7 @@ import streamlit as st
 def show_bleu_formula():
     """Display BLEU score formula with explanation."""
     st.latex(r"""
-    \\text{BLEU} = \\text{BP} \\times \\exp\\left(\\sum_{n=1}^{N} w_n \\log p_n\\right)
+    \text{BLEU} = \text{BP} \times \exp\left(\sum_{n=1}^{N} w_n \log p_n\right)
     """)
     
     st.markdown("""
@@ -19,16 +19,16 @@ def show_bleu_formula():
     
     with st.expander("Brevity Penalty Formula"):
         st.latex(r"""
-        \\text{BP} = \\begin{cases}
-        1 & \\text{if } c > r \\\\
-        e^{(1-r/c)} & \\text{if } c \\leq r
-        \\end{cases}
+        \text{BP} = \begin{cases}
+        1 & \text{if } c > r \\
+        e^{(1-r/c)} & \text{if } c \leq r
+        \end{cases}
         """)
         st.markdown("- **c** = candidate length, **r** = reference length")
     
     with st.expander("Modified N-gram Precision"):
         st.latex(r"""
-        p_n = \\frac{\\sum_{\\text{n-gram} \\in \\text{Cand}} \\text{Count}_{\\text{clip}}(\\text{n-gram})}{\\sum_{\\text{n-gram} \\in \\text{Cand}} \\text{Count}(\\text{n-gram})}
+        p_n = \frac{\sum_{\text{n-gram} \in \text{Cand}} \text{Count}_{\text{clip}}(\text{n-gram})}{\sum_{\text{n-gram} \in \text{Cand}} \text{Count}(\text{n-gram})}
         """)
         st.markdown("Count_clip = min(candidate count, reference count)")
 
@@ -37,16 +37,16 @@ def show_rogue_formula():
     """Display ROGUE score formula with explanation."""
     st.subheader("ROGUE-N (N-gram Based)")
     st.latex(r"""
-    \\text{ROGUE-N} = \\frac{\\sum_{S \\in \\{\\text{References}\\}} \\sum_{\\text{gram}_n \\in S} \\text{Count}_{\\text{match}}(\\text{gram}_n)}{\\sum_{S \\in \\{\\text{References}\\}} \\sum_{\\text{gram}_n \\in S} \\text{Count}(\\text{gram}_n)}
+    \text{ROGUE-N} = \frac{\sum_{S \in \{\text{References}\}} \sum_{\text{gram}_n \in S} \text{Count}_{\text{match}}(\text{gram}_n)}{\sum_{S \in \{\text{References}\}} \sum_{\text{gram}_n \in S} \text{Count}(\text{gram}_n)}
     """)
     st.markdown("**Focus: Recall** — how many reference n-grams were captured")
     
     st.subheader("ROGUE-L (Longest Common Subsequence)")
     st.latex(r"""
-    \\text{R}_{\\text{lcs}} = \\frac{LCS(X, Y)}{|X|}, \\quad \\text{P}_{\\text{lcs}} = \\frac{LCS(X, Y)}{|Y|}
+    \text{R}_{\text{lcs}} = \frac{LCS(X, Y)}{|X|}, \quad \text{P}_{\text{lcs}} = \frac{LCS(X, Y)}{|Y|}
     """)
     st.latex(r"""
-    \\text{F}_{\\text{lcs}} = \\frac{(1 + \\beta^2) \\text{R}_{\\text{lcs}} \\text{P}_{\\text{lcs}}}{\\text{R}_{\\text{lcs}} + \\beta^2 \\text{P}_{\\text{lcs}}}
+    \text{F}_{\text{lcs}} = \frac{(1 + \beta^2) \text{R}_{\text{lcs}} \text{P}_{\text{lcs}}}{\text{R}_{\text{lcs}} + \beta^2 \text{P}_{\text{lcs}}}
     """)
     st.markdown("**LCS** finds longest sequence appearing in both (not necessarily consecutive)")
 
@@ -54,7 +54,7 @@ def show_rogue_formula():
 def show_perplexity_formula():
     """Display Perplexity formula with explanation."""
     st.latex(r"""
-    \\text{Perplexity} = \\exp\\left(-\\frac{1}{N} \\sum_{i=1}^{N} \\log P(w_i | w_1 \\ldots w_{i-1})\\right)
+    \text{Perplexity} = \exp\left(-\frac{1}{N} \sum_{i=1}^{N} \log P(w_i | w_1 \ldots w_{i-1})\right)
     """)
     
     st.markdown("""
@@ -78,7 +78,7 @@ def show_perplexity_formula():
 def show_mrr_formula():
     """Display MRR formula with explanation."""
     st.latex(r"""
-    \\text{MRR} = \\frac{1}{|Q|} \\sum_{i=1}^{|Q|} \\frac{1}{\\text{rank}_i}
+    \text{MRR} = \frac{1}{|Q|} \sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i}
     """)
     
     st.markdown("""
@@ -107,15 +107,15 @@ def show_bert_score_formula():
     """)
     
     st.latex(r"""
-    \\text{Similarity}(x_i, y_j) = \\frac{\\mathbf{x}_i^T \\mathbf{y}_j}{||\\mathbf{x}_i|| ||\\mathbf{y}_j||}
+    \text{Similarity}(x_i, y_j) = \frac{\mathbf{x}_i^T \mathbf{y}_j}{||\mathbf{x}_i|| ||\mathbf{y}_j||}
     """)
     
     st.subheader("Greedy Matching for Precision/Recall")
     st.latex(r"""
-    \\text{P}_{\\text{BERT}} = \\frac{1}{|x|} \\sum_{x_i \\in x} \\max_{y_j \\in y} \\mathbf{x}_i^T \\mathbf{y}_j
+    \text{P}_{\text{BERT}} = \frac{1}{|x|} \sum_{x_i \in x} \max_{y_j \in y} \mathbf{x}_i^T \mathbf{y}_j
     """)
     st.latex(r"""
-    \\text{R}_{\\text{BERT}} = \\frac{1}{|y|} \\sum_{y_j \\in y} \\max_{x_i \\in x} \\mathbf{x}_i^T \\mathbf{y}_j
+    \text{R}_{\text{BERT}} = \frac{1}{|y|} \sum_{y_j \in y} \max_{x_i \in x} \mathbf{x}_i^T \mathbf{y}_j
     """)
     
     st.markdown("""
