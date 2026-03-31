@@ -1,3 +1,13 @@
+---
+title: LLM Evaluation Dashboard
+emoji: 📊
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_file: app.py
+pinned: false
+---
+
 # LLM Evaluation Metrics Dashboard
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://huggingface.co/spaces/emhaihsan/llm-evaluation-dashboard)
