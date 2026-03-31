@@ -1,6 +1,6 @@
 # LLM Evaluation Metrics Dashboard
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://huggingface.co/spaces/your-username/llm-evaluation-dashboard)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://huggingface.co/spaces/emhaihsan/llm-evaluation-dashboard)
 
 A comprehensive **educational dashboard** demonstrating 5 key NLP evaluation metrics with interactive visualizations and mathematical explanations.
 
@@ -39,7 +39,7 @@ A comprehensive **educational dashboard** demonstrating 5 key NLP evaluation met
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/llm-evaluation-dashboard.git
+git clone https://github.com/emhaihsan/llm-evaluation-dashboard.git
 cd llm-evaluation-dashboard
 
 # Install dependencies
@@ -54,7 +54,7 @@ streamlit run app.py
 
 ### Online Demo
 
-Visit the live demo: [HuggingFace Spaces](https://huggingface.co/spaces/your-username/llm-evaluation-dashboard)
+Visit the live demo: [HuggingFace Spaces](https://huggingface.co/spaces/emhaihsan/llm-evaluation-dashboard)
 
 ## 📁 Project Structure
 
@@ -171,6 +171,37 @@ from nltk.translate.bleu_score import sentence_bleu
 from rouge_score import rouge_scorer
 from bert_score import score as bert_score
 from evaluate import load as load_metric
+```
+
+## 🚀 Deployment
+
+### Deploy to HuggingFace Spaces
+
+1. **Create Space on HuggingFace:**
+   - Go to [huggingface.co/spaces](https://huggingface.co/spaces)
+   - Click "Create new Space"
+   - Select **Docker** SDK, then choose **Streamlit** template
+   - Name: `llm-evaluation-dashboard`
+   - Visibility: Public
+
+2. **Connect GitHub Repository:**
+   ```bash
+   # In your Space settings, connect to GitHub repo:
+   # https://github.com/emhaihsan/llm-evaluation-dashboard
+   ```
+
+3. **Auto-deploy:**
+   - HuggingFace will automatically build from `app.py` and `requirements.txt`
+   - Every push to main branch triggers redeploy
+
+### Manual Deploy (Alternative)
+
+```bash
+# Add HF remote
+git remote add hf https://huggingface.co/spaces/emhaihsan/llm-evaluation-dashboard
+
+# Push to HF
+git push hf main
 ```
 
 ## 🤝 Contributing
